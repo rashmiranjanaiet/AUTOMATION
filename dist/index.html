@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLB Flight Sim</title>
+  <script type="module" crossorigin src="/assets/index-DXa49GR9.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DyaBdnwK.css">
+</head>
+<body>
+  <div id="hud">
+    <div class="stat">Speed: <span id="speedValue">0 km/h</span></div>
+    <div class="stat">Altitude: <span id="altitudeValue">0 m</span></div>
+    <button id="startBtn" type="button">Start / Restart</button>
+    <div class="help">W/S move forward-backward | A/D or arrows turn left-right</div>
+    <div class="help">Tap left/right once: plane turns, then goes straight new direction</div>
+    <div class="help">Views: C cycle, 1 Back, 2 Side, 3 Front</div>
+    <div class="help" id="statusLine">Loading scene...</div>
+  </div>
+  <canvas id="game"></canvas>
+
+</body>
+</html>
