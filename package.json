@@ -1,36 +1,21 @@
 {
-  "name": "the-secret-cloud",
+  "name": "procrastination-manager",
   "version": "1.0.0",
-  "description": "THE SECRET CLOUD auth + notes platform",
+  "description": "Funny productivity tracker that measures distraction time and creates daily procrastination reports.",
   "main": "server.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js",
-    "test": "echo \"No tests configured\""
+    "dev": "nodemon server.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/rashmiranjanaiet/game.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/rashmiranjanaiet/game/issues"
-  },
-  "homepage": "https://github.com/rashmiranjanaiet/game#readme",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "connect-mongo": "^6.0.0",
-    "dotenv": "^17.3.1",
-    "ejs": "^4.0.1",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.2.1",
-    "express-session": "^1.19.0",
-    "helmet": "^8.1.0",
-    "mongoose": "^9.2.4",
-    "multer": "^2.1.1",
-    "nodemailer": "^8.0.1"
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.8.4",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
   }
 }

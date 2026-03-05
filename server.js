@@ -1,115 +1,70 @@
 require("dotenv").config();
 
-const fs = require("fs");
 const path = require("path");
 const express = require("express");
-const session = require("express-session");
-const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
-const { MongoStore } = require("connect-mongo");
+const cors = require("cors");
+const morgan = require("morgan");
 
-const connectDB = require("./src/config/db");
-const authRoutes = require("./src/routes/authRoutes");
+const { connectDatabase } = require("./src/config/database");
+const activityRoutes = require("./src/routes/activityRoutes");
 const dashboardRoutes = require("./src/routes/dashboardRoutes");
+const reportRoutes = require("./src/routes/reportRoutes");
+const leaderboardRoutes = require("./src/routes/leaderboardRoutes");
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
-const uploadsDir = path.join(__dirname, "uploads");
-
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-
-connectDB();
-
-// Required on Render/other reverse proxies so secure session cookies are set correctly.
-if (process.env.NODE_ENV === "production") {
-  app.set("trust proxy", 1);
-}
-
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
+const PORT = Number(process.env.PORT) || 4000;
 
 app.use(
-  helmet({
-    contentSecurityPolicy: false
+  cors({
+    origin: true,
   })
 );
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+app.use(morgan("dev"));
+app.use(express.json({ limit: "1mb" }));
+
+app.get("/api/health", (_req, res) => {
+  res.json({
+    ok: true,
+    service: "Procrastination Manager",
+    now: new Date().toISOString(),
+  });
+});
+
+app.use("/api/activity", activityRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
+
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/uploads", express.static(uploadsDir));
 
-const sessionConfig = {
-  name: "secret_cloud_sid",
-  secret: process.env.SESSION_SECRET || "replace-with-a-real-secret",
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 1000 * 60 * 60 * 24 * 7
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api/")) {
+    return res.status(404).json({
+      error: "API route not found.",
+    });
   }
-};
 
-const useMongoSessionStore = process.env.USE_MONGO_SESSION_STORE === "true";
-
-if (useMongoSessionStore && process.env.MONGO_URI) {
-  sessionConfig.store = MongoStore.create({
-    mongoUrl: process.env.MONGO_URI,
-    collectionName: "sessions",
-    mongoOptions: {
-      serverSelectionTimeoutMS: 5000
-    }
-  });
-}
-
-app.use(session(sessionConfig));
-
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  message: "Too many attempts from this IP. Please try again in 15 minutes."
+  return res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-app.use(["/login", "/register", "/forgot-password", "/reset-password"], authLimiter);
+app.use((error, _req, res, _next) => {
+  console.error(error);
 
-app.use((req, res, next) => {
-  res.locals.currentUser = req.session.user || null;
-  res.locals.error = req.session.error || null;
-  res.locals.success = req.session.success || null;
-  req.session.error = null;
-  req.session.success = null;
-  next();
-});
-
-app.get("/", (req, res) => {
-  if (req.session.user) {
-    return res.redirect("/dashboard");
-  }
-  return res.redirect("/login");
-});
-
-app.use(authRoutes);
-app.use(dashboardRoutes);
-
-app.use((req, res) => {
-  return res.status(404).render("404", {
-    title: "Not Found",
-    pageClass: "auth-page"
+  const statusCode = error.statusCode || 500;
+  return res.status(statusCode).json({
+    error: error.message || "Unexpected server error",
   });
 });
 
-app.use((err, req, res, next) => {
-  console.error(err);
-  if (res.headersSent) {
-    return next(err);
-  }
-  req.session.error = "Something went wrong. Please try again.";
-  return res.status(500).redirect("/login");
-});
+(async () => {
+  try {
+    await connectDatabase();
 
-app.listen(PORT, () => {
-  console.log(`THE SECRET CLOUD is running at http://localhost:${PORT}`);
-});
+    app.listen(PORT, () => {
+      console.log(`Procrastination Manager running at http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error.message);
+    process.exit(1);
+  }
+})();

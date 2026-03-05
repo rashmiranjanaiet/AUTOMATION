@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Procrastination Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise-layer"></div>
+    <main class="page">
+      <header class="hero">
+        <p class="tag">Productivity with sarcasm</p>
+        <h1>Procrastination Manager</h1>
+        <p class="subtitle">
+          Tracks time spent on distraction sites and roasts you with stats.
+        </p>
+
+        <div class="hero-actions">
+          <label>
+            User ID
+            <input id="userIdInput" type="text" value="solo-user" />
+          </label>
+          <button id="refreshBtn" type="button">Refresh Dashboard</button>
+          <button id="roastBtn" type="button">Roast Me</button>
+        </div>
+
+        <p id="roastMessage" class="roast-message"></p>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <h2>Total Wasted Today</h2>
+          <p id="wastedToday">0m</p>
+        </article>
+        <article class="stat-card">
+          <h2>Top Distraction</h2>
+          <p id="topDistraction">No data yet</p>
+        </article>
+        <article class="stat-card">
+          <h2>Actual Studying</h2>
+          <p id="productiveToday">0m</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Manual Session Logger</h3>
+          <span class="hint">Use this for testing. Extension logs automatically.</span>
+        </div>
+        <form id="manualForm" class="manual-form">
+          <label>
+            Website URL or domain
+            <input id="siteInput" type="text" placeholder="youtube.com" required />
+          </label>
+          <label>
+            Minutes spent
+            <input id="minutesInput" type="number" min="1" max="720" value="20" required />
+          </label>
+          <button type="submit">Log Procrastination</button>
+        </form>
+      </section>
+
+      <section class="two-col">
+        <article class="panel">
+          <h3>Top Distraction Apps</h3>
+          <ul id="topDistractions" class="clean-list"></ul>
+        </article>
+
+        <article class="panel">
+          <h3>Daily Funny Report</h3>
+          <ul id="dailyReport" class="clean-list"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h3>Weekly Procrastination Stats</h3>
+        <div id="weeklyBars" class="weekly-bars"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Leaderboard (Top Procrastinators)</h3>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </section>
+
+      <section class="panel">
+        <h3>Today&apos;s Raw Sessions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Domain</th>
+                <th>Category</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
