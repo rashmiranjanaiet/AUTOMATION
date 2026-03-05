@@ -1,17 +1,36 @@
 {
-  "name": "flight-glb-sim",
-  "private": true,
+  "name": "the-secret-cloud",
   "version": "1.0.0",
-  "type": "module",
+  "description": "THE SECRET CLOUD auth + notes platform",
+  "main": "server.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"No tests configured\""
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rashmiranjanaiet/game.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rashmiranjanaiet/game/issues"
+  },
+  "homepage": "https://github.com/rashmiranjanaiet/game#readme",
   "dependencies": {
-    "three": "^0.162.0"
-  },
-  "devDependencies": {
-    "vite": "^7.1.12"
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^17.3.1",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.1.0",
+    "mongoose": "^9.2.4",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.1"
   }
 }
