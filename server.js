@@ -22,6 +22,11 @@ if (!fs.existsSync(uploadsDir)) {
 
 connectDB();
 
+// Required on Render/other reverse proxies so secure session cookies are set correctly.
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
